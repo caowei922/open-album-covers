@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Open Album Covers — 39 CC0 Fictional Record Sleeves for Music Apps</title>
+<meta name="description" content="39 curated, copyright-free (CC0) fictional album covers crafted for music apps, App Store Guideline 5.2.1 screenshots, Demo Modes, and UI prototypes." />
+<style>
+  :root {
+    --bg: #0b0b0d;
+    --panel: #141417;
+    --border: rgba(255,255,255,0.09);
+    --text: #f5f5f7;
+    --muted: #8e8e98;
+    --accent: #e5a93c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+  header {
+    padding: 56px 0 36px;
+    border-bottom: 1px solid var(--border);
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    max-width: 780px;
+  }
+  .lead {
+    font-size: 17px;
+    color: #b4b4be;
+    max-width: 680px;
+    margin-top: 14px;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 99px;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: rgba(255,255,255,0.06);
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+  .btn:hover { background: rgba(255,255,255,0.12); transform: translateY(-1px); }
+  .btn-gold { background: var(--accent); color: #16120c; border-color: var(--accent); }
+  .btn-gold:hover { filter: brightness(1.08); background: var(--accent); }
+
+  /* Staggered Live Wall Preview */
+  .wall-banner {
+    margin: 32px 0 36px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #000;
+    position: relative;
+  }
+  .wall-track {
+    display: flex;
+    flex-direction: column;
+  }
+  .wall-row {
+    display: flex;
+    width: max-content;
+    animation: drift var(--dur, 48s) linear infinite;
+  }
+  .wall-row:nth-child(2) { animation-direction: reverse; }
+  .wall-row img {
+    width: 142px;
+    height: 142px;
+    object-fit: cover;
+    display: block;
+    flex-shrink: 0;
+  }
+  @keyframes drift {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.04);
+    color: #d2d2dc;
+    padding: 6px 13px;
+    border-radius: 99px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pill.active { background: var(--text); color: #0b0b0d; border-color: var(--text); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 18px;
+    padding-bottom: 64px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.16s, border-color 0.16s;
+  }
+  .card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.24); }
+  .art {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: #000;
+    cursor: pointer;
+  }
+  .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .num {
+    position: absolute;
+    top: 9px;
+    left: 9px;
+    background: rgba(0,0,0,0.72);
+    backdrop-filter: blur(8px);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 6px;
+  }
+  .dl {
+    position: absolute;
+    bottom: 9px;
+    right: 9px;
+    background: rgba(0,0,0,0.78);
+    color: #fff;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 7px;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .card:hover .dl { opacity: 1; }
+  .info { padding: 11px 12px 13px; }
+  .info .title { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .info .artist { font-size: 12px; color: #b4b4be; margin-top: 1px; }
+  .info .tag { font-size: 11px; color: var(--muted); margin-top: 5px; }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 36px 0 56px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+  footer a { color: var(--text); font-weight: 600; text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.86);
+    backdrop-filter: blur(12px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 100;
+  }
+  .modal.open { display: flex; }
+  .modal-box {
+    background: #16161a;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    max-width: 520px;
+    width: 100%;
+  }
+  .modal-box img { width: 100%; aspect-ratio: 1 / 1; border-radius: 10px; display: block; }
+  .modal-meta { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .tracks { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12px; color: #b4b4be; columns: 2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">CC0 1.0 Public Domain · Zero Copyright Risk</div>
+    <h1>Open Album Covers</h1>
+    <p class="lead">39 art-directed fictional record sleeves built for music apps, App Store Guideline 5.2.1 screenshots, Demo Modes, and UI prototypes — free for commercial use, no attribution required.</p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="https://github.com/caowei922/open-album-covers">★ GitHub Repo &amp; Download All</a>
+      <a class="btn" href="https://github.com/caowei922/open-album-covers/blob/main/APP_REVIEW_5_2_1.md">App Store 5.2.1 Guide</a>
+      <a class="btn" href="https://apps.apple.com/app/id6774548921">Built for Sleeve (App Store)</a>
+    </div>
+  </header>
+
+  <div class="wall-banner" aria-label="Living record wall preview">
+    <div class="wall-track" id="wallTrack"></div>
+  </div>
+
+  <div class="toolbar">
+    <div class="pills" id="tonePills">
+      <button class="pill active" data-tone="all">All 39 Covers</button>
+      <button class="pill" data-tone="light">Light / Airy</button>
+      <button class="pill" data-tone="mid">Vibrant / Mid</button>
+      <button class="pill" data-tone="dark">Dark / Contrast</button>
+    </div>
+    <div style="font-size:12.5px;color:var(--muted)">Click any sleeve to inspect full 1024px artwork &amp; fictional tracklist</div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    Dedicated to the public domain under <a href="https://github.com/caowei922/open-album-covers/blob/main/LICENSE">CC0 1.0 Universal</a>.<br/>
+    Crafted by <a href="https://sleeve.vercel.app">Sleeve</a> — Album Wall &amp; 3D Cover Player for Apple Music (<a href="https://apps.apple.com/app/id6774548921">App Store</a>).
+  </footer>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <img id="mImg" src="" />
+    <div class="modal-meta">
+      <div>
+        <div id="mTitle" style="font-size:16px;font-weight:700"></div>
+        <div id="mSub" style="font-size:12.5px;color:var(--muted);margin-top:2px"></div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <a id="mDl" class="btn btn-gold" style="padding:7px 14px;font-size:12px" download>Download 1024px</a>
+        <button class="btn" style="padding:7px 12px;font-size:12px" id="mClose">Close</button>
+      </div>
+    </div>
+    <div class="tracks" id="mTracks"></div>
+  </div>
+</div>
+
+<script>
+const BASE = "./";
+let items = [];
+let tone = "all";
+
+async function load() {
+  const res = await fetch(BASE + "catalog.json");
+  items = await res.json();
+  buildWall();
+  render();
+}
+
+function buildWall() {
+  const track = document.getElementById("wallTrack");
+  const rows = [items.slice(0, 13), items.slice(13, 26), items.slice(26, 39)];
+  const durs = ["52s", "60s", "46s"];
+  track.innerHTML = rows.map((row, idx) => {
+    const imgs = [...row, ...row].map(c => `<img src="${BASE}${c.files["300"]}" alt="${c.title}" loading="lazy"/>`).join("");
+    return `<div class="wall-row" style="--dur:${durs[idx]}">${imgs}</div>`;
+  }).join("");
+}
+
+function render() {
+  const filtered = tone === "all" ? items : items.filter(c => c.tone === tone);
+  document.getElementById("grid").innerHTML = filtered.map(c => `
+    <div class="card">
+      <div class="art" onclick="openModal('${c.id}')">
+        <img src="${BASE}${c.files["300"]}" alt="${c.title} by ${c.artist}" loading="lazy"/>
+        <div class="num">#${String(c.number).padStart(2, "0")}</div>
+        <a class="dl" href="${BASE}${c.files["1024"]}" download="${c.id}.jpg" onclick="event.stopPropagation()">1024px ↓</a>
+      </div>
+      <div class="info">
+        <div class="title">${c.title}</div>
+        <div class="artist">${c.artist} · ${c.year}</div>
+        <div class="tag">${c.lineage}</div>
+      </div>
+    </div>`).join("");
+}
+
+window.openModal = (id) => {
+  const c = items.find(x => x.id === id);
+  document.getElementById("mImg").src = BASE + c.files["1024"];
+  document.getElementById("mTitle").textContent = `${c.title} — ${c.artist}`;
+  document.getElementById("mSub").textContent = `${c.id} · ${c.genre} · ${c.year} · ${c.lineage}`;
+  document.getElementById("mDl").href = BASE + c.files["1024"];
+  document.getElementById("mDl").download = `${c.id}.jpg`;
+  document.getElementById("mTracks").innerHTML = c.tracks.map((t, i) => `<div>0${i+1}. ${t}</div>`).join("");
+  document.getElementById("modal").classList.add("open");
+};
+
+document.getElementById("mClose").onclick = () => document.getElementById("modal").classList.remove("open");
+document.getElementById("modal").onclick = (e) => { if (e.target.id === "modal") e.target.classList.remove("open"); };
+document.querySelectorAll("#tonePills .pill").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("#tonePills .pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    tone = btn.dataset.tone;
+    render();
+  };
+});
+
+load();
+</script>
+</body>
+</html>
